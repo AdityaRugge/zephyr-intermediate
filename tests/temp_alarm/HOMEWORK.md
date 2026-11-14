@@ -86,7 +86,8 @@ actual test body.
 
 ## Running the Tests
 
-Run from the directory that contains `app/` and `tests/`:
+Run from the directory that contains `app/` and `tests/`. On Linux, run with
+Zephyr's native simulator:
 
 ```bash
 # Build and run (shuffled and ordered scenarios)
@@ -98,6 +99,16 @@ west twister -T tests/temp_alarm -p native_sim -v
 # Build only (fastest way to find compile errors)
 west twister -T tests/temp_alarm -p native_sim -b
 ```
+
+`native_sim` requires Linux. On macOS, use `qemu_x86` instead (with QEMU and
+the Zephyr SDK installed):
+
+```bash
+west twister -T tests/temp_alarm -p qemu_x86 -v
+```
+
+The test cases marked with `ztest_test_skip()` remain skipped until their
+homework tasks are implemented.
 
 ---
 
