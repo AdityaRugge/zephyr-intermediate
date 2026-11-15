@@ -76,6 +76,9 @@ jobs:
       - name: Install QEMU
         run: sudo apt-get update && sudo apt-get install -y qemu-system-x86
 
+      - name: Run temp_alarm unit tests
+        run: west twister -T app/tests/temp_alarm -p qemu_x86 -v
+
       - name: Build QEMU image
         run: west build -p always -b qemu_x86 app/app --build-dir build/qemu_x86 -- -DZEPHYR_BASE="$GITHUB_WORKSPACE/zephyr"
 
