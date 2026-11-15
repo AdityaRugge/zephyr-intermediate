@@ -212,14 +212,28 @@ After every Task 2 test passes, tag the commit `l8-task2`.
 
 ## Task 3 — Coverage Analysis  `git tag l8-task3`
 
+On Linux, use `native_sim` and the host GCC coverage tool:
+
 ```bash
-# native_sim is built with the host GCC, so --gcov-tool gcov selects the matching host gcov
+# native_sim is built with host GCC, so use the matching host gcov
 west twister -T tests/temp_alarm -p native_sim \
     --coverage --coverage-tool gcovr --gcov-tool gcov \
     --coverage-basedir app/modules/temp_alarm
 ```
 
-1. Run the command above at the `l8-task1` commit (`git checkout l8-task1`).
+On macOS, `native_sim` is not supported. Use `qemu_x86` with the gcov tool
+from the Zephyr SDK instead. Activate the project virtual environment first
+so Twister can find `gcovr`, and adjust the SDK path if yours differs:
+
+```bash
+export ZEPHYR_SDK_INSTALL_DIR="$HOME/zephyr-sdk-1.0.1"
+west twister -T tests/temp_alarm -p qemu_x86 \
+    --coverage --coverage-tool gcovr \
+    --gcov-tool "$ZEPHYR_SDK_INSTALL_DIR/gnu/x86_64-zephyr-elf/bin/x86_64-zephyr-elf-gcov" \
+    --coverage-basedir app/modules/temp_alarm
+```
+
+1. Run the command for your OS at the `l8-task1` commit (`git checkout l8-task1`).
 2. Open `twister-out/coverage/index.html` in a browser and click into
    `temp_alarm.c`. With only Task 1 done, the expected numbers are:
    ```
@@ -228,7 +242,7 @@ west twister -T tests/temp_alarm -p native_sim \
    Branches:  55.6%  (10/18)
    ```
 3. Go back to your branch (`git checkout -`), which is at `l8-task2`, and run
-   the command again. The expected numbers are:
+   the same command again. The expected numbers are:
    ```
    Lines:     100.0%  (54/54)
    Functions: 100.0%  (5/5)
