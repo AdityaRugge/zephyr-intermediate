@@ -20,6 +20,7 @@ LOG_MODULE_REGISTER(Test, LOG_LEVEL_INF);
 #define MAINTENANCE_PRIORITY     7
 #define EVENT_PERIOD_MS        250
 #define MAINTENANCE_LOAD_US  45000
+#define MEASURED_EVENT_COUNT      8
 
 #define RESPONSE_TIME_GUARANTEE_MS  10 /* Control work must start within 10 ms of the timer expiry. */
 
@@ -59,6 +60,13 @@ static void event_timer_expiry(struct k_timer *timer)
 
 K_TIMER_DEFINE(event_timer, event_timer_expiry, NULL);
 
+static void __noinline measurement_complete(void)
+{
+    while (true) {
+        k_sleep(K_FOREVER);
+    }
+}
+
 /* ================================================================== */
 /*  Control thread                                                   */
 /* ================================================================== */
@@ -68,8 +76,7 @@ static void control_fn(void *p1, void *p2, void *p3)
     ARG_UNUSED(p1); ARG_UNUSED(p2); ARG_UNUSED(p3);
 
     static uint32_t deadline_misses = 0;
-    static uint32_t last_warn_ms = 0;
-    const uint32_t warn_interval_ms = 1000; // Rate-limit warnings to once per second
+    static uint32_t processed_events;
 
     while (true) {
         struct control_event event;
@@ -87,14 +94,20 @@ static void control_fn(void *p1, void *p2, void *p3)
 
         if (latency > RESPONSE_TIME_GUARANTEE_MS) {
             deadline_misses++;
-            if ((now - last_warn_ms) >= warn_interval_ms) {
-                LOG_WRN("[CONTROL] DEADLINE MISS: seq=%u | Latency: %u ms (Limit: %u ms) | Total Misses: %u",
-                        event.seq, latency, RESPONSE_TIME_GUARANTEE_MS, deadline_misses);
-                last_warn_ms = now;
-            }
+            LOG_WRN("[CONTROL] seq=%u latency=%u ms DEADLINE MISS limit=%u ms total_misses=%u",
+                    event.seq, latency, RESPONSE_TIME_GUARANTEE_MS, deadline_misses);
         } else {
-            LOG_INF("[CONTROL] processed seq=%u successfully in %u ms",
-                    event.seq, latency);
+            LOG_INF("[CONTROL] seq=%u latency=%u ms within_deadline total_misses=%u",
+                    event.seq, latency, deadline_misses);
+        }
+
+        processed_events++;
+        if (processed_events == MEASURED_EVENT_COUNT) {
+            k_timer_stop(&event_timer);
+            LOG_INF("[SUMMARY] events=%u deadline_misses=%u", processed_events,
+                    deadline_misses);
+            k_msleep(100);
+            measurement_complete();
         }
     }
 }

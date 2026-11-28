@@ -1,0 +1,14 @@
+Decoded Zephyr CTF scheduler excerpt (Zephyr 4.4.0 TSDL metadata).
+Configuration: corrected; control priority 4, maintenance priority 7.
+The raw stream is the matching *-ctf.bin file in this directory.
+
+[00:00:00.503112000] thread_sched_ready: thread=control
+[00:00:00.503536000] thread_sched_ready: thread=maintenance
+[00:00:00.503916000] thread_switched_in: thread=control
+[00:00:00.504275000] named_event: name=control_response seq=0 latency_ms=0
+[00:00:00.505166000] thread_sched_pend: thread=control
+[00:00:00.505188000] thread_switched_out: thread=control
+[00:00:00.505203000] thread_switched_in: thread=maintenance
+[00:00:00.505268000] named_event: name=maintenance_start
+[00:00:00.505359000] thread_busy_wait_enter: usec_to_wait=45000
+[00:00:00.550498000] thread_busy_wait_exit: usec_to_wait=45000

@@ -1,0 +1,11 @@
+Zephyr 4.4.0 / qemu_x86/atom; 8 events, 250 ms period, 45,000 us maintenance load; control=7, maintenance=4; deadline=10 ms.
+Measured UART output (ANSI colors removed):
+[00:00:00.550,000] <wrn> Test: [CONTROL] seq=0 latency=40 ms DEADLINE MISS limit=10 ms total_misses=1
+[00:00:00.800,000] <wrn> Test: [CONTROL] seq=1 latency=50 ms DEADLINE MISS limit=10 ms total_misses=2
+[00:00:01.050,000] <wrn> Test: [CONTROL] seq=2 latency=50 ms DEADLINE MISS limit=10 ms total_misses=3
+[00:00:01.290,000] <wrn> Test: [CONTROL] seq=3 latency=40 ms DEADLINE MISS limit=10 ms total_misses=4
+[00:00:01.540,000] <wrn> Test: [CONTROL] seq=4 latency=40 ms DEADLINE MISS limit=10 ms total_misses=5
+[00:00:01.800,000] <wrn> Test: [CONTROL] seq=5 latency=50 ms DEADLINE MISS limit=10 ms total_misses=6
+[00:00:02.050,000] <wrn> Test: [CONTROL] seq=6 latency=50 ms DEADLINE MISS limit=10 ms total_misses=7
+[00:00:02.300,000] <wrn> Test: [CONTROL] seq=7 latency=50 ms DEADLINE MISS limit=10 ms total_misses=8
+[00:00:02.300,000] <inf> Test: [SUMMARY] events=8 deadline_misses=8
