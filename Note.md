@@ -78,4 +78,3 @@ threads make progress only when it sleeps, blocks, or returns.
 When to use which:
 - Use `k_sleep()` when you need a delay or periodic execution (e.g., sensor reading every 100 ms).
 - Use `k_yield()` to let equal- or higher-priority ready threads execute during long computations. It does not let a cooperative thread yield to lower-priority preemptive threads.
-
