@@ -58,8 +58,8 @@ void t_coop_fn(void *p1, void *p2, void *p3)
             /* Minimal work per iteration; avoid logging each step to prevent
              * flooding the log backend (which is slow and can drop messages).
              */
-            k_yield();
         }
+        k_yield();
         LOG_INF("T_Coop: Completed cycle");
         k_sleep(K_MSEC(100));  // Sleep to allow other threads to run
     }

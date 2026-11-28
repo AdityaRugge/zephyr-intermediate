@@ -39,8 +39,8 @@ This project demonstrates the difference between the **Waiting** (blocked) and *
 | Thread state | Moves thread to **Waiting** (blocked) | Keeps thread **Ready** (runnable) |
 | Duration | Sleeps for a specified time (or until an absolute time) | Yields CPU once immediately |
 | Preemption | Cannot run until timer expires | Can be preempted immediately by higher-priority threads |
-| Scheduler action | Removes thread from ready queue | Re-orders thread in ready queue (lets others run first) |
-| If no other thread is ready | N/A — waits until timer expires | The yielding thread may run again immediately |
+| Scheduler action | Removes thread from ready queue | Runs another ready thread of equal or higher priority, if one exists |
+| If no eligible thread is ready | N/A — waits until timer expires | The yielding thread may run again immediately |
 | Use case | Periodic tasks, delays, power saving | Cooperative multitasking and long computations where you want to let others run |
 | Zephyr API | `k_sleep(k_timeout_t timeout)` | `k_yield(void)` |
 
@@ -68,6 +68,14 @@ while (1) {
 }
 ```
 
+In Zephyr, a lower numeric priority value has higher priority. A priority `-1`
+cooperative thread therefore cannot be displaced by the positive-priority
+preemptive threads in this example. Calling `k_yield()` from it only gives
+ready threads of equal or higher priority a chance to run. If none are ready,
+the cooperative thread continues immediately; the lower-priority preemptive
+threads make progress only when it sleeps, blocks, or returns.
+
 When to use which:
 - Use `k_sleep()` when you need a delay or periodic execution (e.g., sensor reading every 100 ms).
-- Use `k_yield()` in cooperative threads to allow preemptive threads to run or to let other ready threads execute during long computations.
+- Use `k_yield()` to let equal- or higher-priority ready threads execute during long computations. It does not let a cooperative thread yield to lower-priority preemptive threads.
+
