@@ -75,6 +75,22 @@ When to use which:
 ## Workqueue vs Threads
 Workqueue = sequential (jobs wait their turn) Threads = parallel (jobs run at the same time)
 
+### Polling wake-ups versus event-driven work
+
+The starter version checks a flag every 10 ms, while the sensor generates one
+event every 100 ms. That is about 10 polling wake-ups per event: one useful
+wake-up and nine empty checks. For 10 sensor events, the expected baseline is
+about 100 polling wake-ups, of which about 90 (90%) do no work. Startup and
+scheduling alignment can shift the count slightly.
+
+Replacing the polling thread with a work item removes those empty checks:
+`sensor_sim_fn` submits work when it produces an event, and the handler runs
+only when work is queued. The starter therefore makes roughly nine unnecessary
+wake-ups per event; the event-driven version avoids that periodic polling.
+In the debounce variant below, five events in a burst are rescheduled into one
+handler execution, so the two observed handler calls process the two bursts
+instead of waking once per event or polling between them.
+
 
 ### Task 3 Concept:
 
