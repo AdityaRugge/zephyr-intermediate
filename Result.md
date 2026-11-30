@@ -30,6 +30,17 @@ were no deadline misses.
 The captured per-sequence UART output is in
 [latency-failing.txt](./captures/latency-failing.txt) and
 [latency-corrected.txt](./captures/latency-corrected.txt).
+Each miss increments the counter before the warning is rate-limited to at most
+one message per second, so the final miss total remains complete.
+
+## Shell thread inspection
+
+The serial shell backend is enabled with `CONFIG_SHELL_BACKEND_SERIAL=y`.
+The captured [`kernel thread list`](./captures/thread-list.txt) output was
+collected on `qemu_x86/atom`. It reports control at priority 4 and maintenance
+at priority 7 (lower numeric values mean higher priority). Both are `pending`
+at inspection: control is waiting for a message on its queue, and maintenance
+is waiting for its start semaphore.
 
 ## CTF trace and root cause
 

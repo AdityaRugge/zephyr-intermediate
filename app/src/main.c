@@ -94,7 +94,8 @@ static void control_fn(void *p1, void *p2, void *p3)
 
         if (latency > RESPONSE_TIME_GUARANTEE_MS) {
             deadline_misses++;
-            LOG_WRN("[CONTROL] seq=%u latency=%u ms DEADLINE MISS limit=%u ms total_misses=%u",
+            LOG_WRN_RATELIMIT_RATE(1000,
+                    "[CONTROL] seq=%u latency=%u ms DEADLINE MISS limit=%u ms total_misses=%u",
                     event.seq, latency, RESPONSE_TIME_GUARANTEE_MS, deadline_misses);
         } else {
             LOG_INF("[CONTROL] seq=%u latency=%u ms within_deadline total_misses=%u",

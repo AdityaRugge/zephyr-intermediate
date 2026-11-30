@@ -1,0 +1,32 @@
+kernel thread list
+Scheduler: 1 since last call
+Threads:
+ 0x11d000 maintenance
+	options: 0x0, priority: 7 timeout: 0
+	state: pending, entry: 0x100a4c
+	stack size 2048, unused 1628, usage 420 / 2048 (20 %)
+
+ 0x11d0a0 control
+	options: 0x0, priority: 4 timeout: 0
+	state: pending, entry: 0x100aa1
+	stack size 2048, unused 1600, usage 448 / 2048 (21 %)
+
+ 0x11e2c0 tracing_thread
+	options: 0x0, priority: 14 timeout: 0
+	state: queued, entry: 0x104b21
+	stack size 1024, unused 984, usage 40 / 1024 (3 %)
+
+*0x12e360 shell_uart
+	options: 0x0, priority: 14 timeout: 0
+	state: queued, entry: 0x109136
+	stack size 2048, unused 908, usage 1140 / 2048 (55 %)
+
+ 0x11d140 logging
+	options: 0x0, priority: 14 timeout: 0
+	state: pending, entry: 0x103b30
+	stack size 768, unused 152, usage 616 / 768 (80 %)
+
+ 0x12e840 idle
+	options: 0x1, priority: 15 timeout: 0
+	state: , entry: 0x10e426
+	stack size 320, unused 280, usage 40 / 320 (12 %)
